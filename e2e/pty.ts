@@ -104,6 +104,9 @@ export class Term {
   }
 
   kill(): void {
+    // On Windows node-pty ends every process in the console of this process id. Once Mendit has exited,
+    // the id can belong to something else, such as the test runner.
+    if (this.exitCode !== null) return;
     try {
       this.proc.kill();
     } catch {
