@@ -8,20 +8,21 @@ import { CLI, writeScript } from "./pty.js";
 
 function dockerUp(): boolean {
   try {
-    execFileSync("docker", ["version", "--format", "{{.Server.Version}}"], { stdio: "ignore", timeout: 15_000 });
-    return true;
+    // Windows runners have a Docker that only runs Windows containers.
+    return execFileSync("docker", ["version", "--format", "{{.Server.Os}}"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout: 15_000 }).trim() === "linux";
   } catch {
     return false;
   }
 }
 
-// Runs where a Docker daemon is available (CI Linux runners, or locally with Docker running).
+// Runs where Docker can run Linux containers (CI Linux runners, or locally with Docker running).
 describe.runIf(dockerUp())("Docker sandbox", () => {
   it("runs commands in an isolated Linux container with no network, sharing only the project", () => {
     const proj = mkdtempSync(join(tmpdir(), "mendit-sbx-"));
     writeFileSync(join(proj, "hello.txt"), "from host\n");
     const home = mkdtempSync(join(tmpdir(), "mendit-sbx-home-"));
-    writeFileSync(join(home, "config.yaml"), "sandbox:\n  mode: docker\n  image: alpine:3.20\n  network: none\n");
+    writeFileSync(join(home, "config.yaml"), "sandbox:\n  mode: docker\n  image: alpine:3.20\n  network: none\npermissions:\n  shell:\n    '*': allow\n");
+    // The rule lets the probe try the network; without it the policy would refuse before the container could.
     execFileSync("docker", ["pull", "-q", "alpine:3.20"], { stdio: "ignore", timeout: 300_000 });
     const probe =
       "uname -s; cat hello.txt; echo made-in-container > created.txt; id -u; " +

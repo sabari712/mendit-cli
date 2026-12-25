@@ -151,6 +151,7 @@ describe.concurrent("the full-screen interface in a real terminal", () => {
     await term.see("Interrupted.");
     // What was waiting is back in the box and wasn't sent.
     await term.see(/│ ❯ four/);
+    await sleep(150); // Enter right after Esc would be read as Alt+Enter, a new line.
     term.write("\r");
     await term.see("still here");
     await leave(term);

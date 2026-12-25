@@ -135,7 +135,7 @@ export const runCommandTool = defineTool({
       if (errs.length) parts.push(`Relevant error lines:\n${errs.join("\n")}`);
     }
     parts.push(output ? `Output:\n${output}` : "(no output)");
-    if (res.truncated) parts.push(`[Full output (${res.totalChars} chars) saved to ${res.logPath}; read it with read_file if needed.]`);
+    if (res.truncated && res.logPath) parts.push(`[Full output (${res.totalChars} chars) saved to ${res.logPath}; read it with read_file if needed.]`);
     if (res.timedOut) parts.push("If this is a server or watcher, use background: true. Otherwise raise timeout_ms or run a narrower command.");
 
     const tail = output.split("\n").slice(-8).join("\n");

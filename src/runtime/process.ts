@@ -225,20 +225,24 @@ export function runProcess(opts: RunOptions): Promise<RunResult> {
       clearTimeout(drain);
       opts.signal?.removeEventListener("abort", onAbort);
       if (errMsg) buf.push(`\n${errMsg}`);
-      log?.end();
       // A child left behind may keep the pipes open; they must not keep Mendit running.
       for (const stream of [child.stdout, child.stderr]) (stream as Partial<Socket> | null)?.unref?.();
-      resolvePromise({
-        exitCode: code,
-        signal: sig,
-        output: buf.toString(),
-        truncated: buf.truncated,
-        totalChars: buf.total,
-        durationMs: Date.now() - started,
-        timedOut,
-        aborted,
-        logPath,
-      });
+      const durationMs = Date.now() - started;
+      const done = () =>
+        resolvePromise({
+          exitCode: code,
+          signal: sig,
+          output: buf.toString(),
+          truncated: buf.truncated,
+          totalChars: buf.total,
+          durationMs,
+          timedOut,
+          aborted,
+          logPath,
+        });
+      // The model may read the log as soon as it has the result, so it must be complete by then. Also called when writing failed.
+      if (log) log.end(done);
+      else done();
     };
     child.on("error", (err) => finish(null, null, `Failed to run command: ${err.message}`));
     // "close" waits for every holder of the output pipe, so `server & echo started` would never finish.

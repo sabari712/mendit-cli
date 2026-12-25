@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Sabarinathan. SPDX-License-Identifier: MIT
-import { existsSync, realpathSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { chmod, readFile, rename, rmdir, stat, unlink } from "node:fs/promises";
 import { basename, dirname, join } from "node:path";
 import { atomicWrite, fileHash, sha256 } from "../util/fs.js";
@@ -75,7 +75,16 @@ export interface RestorePlan {
 
 const savedHash = async (c: SavedCopy) => (c.file.existed && c.file.blob ? sha256(await readFile(join(c.dir, c.file.blob))) : null);
 /** The name of a file as the disk spells it, which can differ in case from how it is looked up. */
-const nameOnDisk = (abs: string) => (existsSync(abs) ? basename(realpathSync.native(abs)) : basename(abs));
+function nameOnDisk(abs: string): string {
+  const name = basename(abs);
+  if (!existsSync(abs)) return name;
+  try {
+    const names = readdirSync(dirname(abs));
+    return names.includes(name) ? name : (names.find((n) => n.toLowerCase() === name.toLowerCase()) ?? name);
+  } catch {
+    return name; // a folder that can't be listed
+  }
+}
 const currentHash = async (abs: string) => (existsSync(abs) ? ((await fileHash(abs)) ?? "unreadable") : null);
 
 /**
@@ -153,7 +162,7 @@ export async function planRestore(targets: Checkpoint[], dirOf: (cp: Checkpoint)
     if ((await currentHash(s.abs)) !== original) steps.push({ ...s, remove: original === null });
   }
   for (const s of all.values()) {
-    if (s.saved?.file.existed && nameOnDisk(s.abs).toLowerCase() === basename(s.abs).toLowerCase() && nameOnDisk(s.abs) !== basename(s.abs) && !steps.some((x) => x.path === s.path)) steps.push(s);
+    if (s.saved?.file.existed && nameOnDisk(s.abs) !== basename(s.abs) && !steps.some((x) => x.path === s.path)) steps.push(s);
   }
   for (const s of steps) kept.delete(s.path);
   const untracked = targets.find((cp) => cp.untracked)?.untracked;
@@ -174,7 +183,11 @@ export async function applyRestore(plan: RestorePlan, snaps?: SnapshotStore): Pr
     await removeNewDirs(dirname(s.abs), s.turn.createdAt);
   }
   const writes = steps.filter((s) => !s.remove);
-  for (const s of writes) if (nameOnDisk(s.abs) !== basename(s.abs)) await rename(s.abs, s.abs).catch(() => undefined);
+  for (const s of writes) {
+    // From the name on disk: macOS ignores a rename between two equal names.
+    const name = nameOnDisk(s.abs);
+    if (name !== basename(s.abs)) await rename(join(dirname(s.abs), name), s.abs).catch(() => undefined);
+  }
   for (const [tree, group] of byTree(writes)) await snaps!.checkout(tree, group.map((s) => s.path));
   for (const s of writes) {
     if (!s.tree && s.saved?.file.blob) await atomicWrite(s.abs, await readFile(join(s.saved.dir, s.saved.file.blob))).catch(() => undefined); // checked below
