@@ -255,7 +255,9 @@ describe.concurrent("the full-screen interface in a real terminal", () => {
     writeFileSync(join(home, "credentials.json"), JSON.stringify({ second: { api_key: "second-key-123" } }));
     const { term, env } = await start(test, { provider: "", env: { MENDIT_HOME: home }, until: "first-model first" });
     expect(term.screen.text).toMatch(/███    ███ ███████ ███    ██ ██████  ██ ████████[\s\S]*Ask Mendit[\s\S]*F2 change model/);
-    expect(term.screen.lines.at(-1)).toMatch(/no git +© 2026 Sabarinathan · v\d+\.\d+\.\d+/);
+    expect(term.screen.text).toContain("by Sabarinathan");
+    // The copyright makes way for a long folder name, such as macOS's temporary folders.
+    expect(term.screen.lines.at(-1)).toMatch(/no git +(© 2026 Sabarinathan · )?v\d+\.\d+\.\d+/);
 
     // Another model, chosen before the first request.
     term.write(`${ESC}OQ`); // F2
