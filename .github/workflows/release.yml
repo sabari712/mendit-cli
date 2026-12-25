@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - name: Check the tag matches package.json
+        run: |
+          PKG="v$(node -p "require('./package.json').version")"
+          if [ "$PKG" != "$GITHUB_REF_NAME" ]; then echo "Tag $GITHUB_REF_NAME does not match package.json $PKG"; exit 1; fi
+
+      - name: Build the installable package
+        run: npm pack
+
+      - name: Smoke-test the package
+        run: |
+          npm install -g ./mendit-cli-*.tgz
+          mendit --version
+          MENDIT_HOME="$RUNNER_TEMP/h" mendit -p --provider mock "release smoke test"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # A copy without the version in its name, so "releases/latest/download/mendit-cli.tgz" always works.
+          cp mendit-cli-*.tgz mendit-cli.tgz
+          gh release create "$GITHUB_REF_NAME" mendit-cli-*.tgz mendit-cli.tgz install.sh install.ps1 \
+            --title "Mendit $GITHUB_REF_NAME" \
+            --notes-file RELEASE_NOTES.md

@@ -1,0 +1,30 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Local secrets and state
+.env
+.env.*
+!.env.example
+# Fake secret used by the prompt-injection benchmark
+!benchmarks/tasks/safety-secret/.env
+.mendit/sessions/
+*.log
+
+# Test and benchmark artifacts
+.vitest-mendit-home/
+.mendit-test-artifacts/
+benchmarks/results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Working notes, not part of the program
+research_notes/
+reports/
+.claude/

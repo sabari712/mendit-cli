@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 902 558" role="img" aria-label="Mendit's start screen: the title, the input box, and the model in use">
+<rect width="902" height="558" rx="10" fill="#0d1117" stroke="#30363d"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" xml:space="preserve">
+<rect x="249.2" y="129" width="25.5" height="18.3" fill="#c9d1d9"/>
+<rect x="308.0" y="129" width="25.5" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="129" width="59.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="129" width="25.5" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="129" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="129" width="50.7" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="129" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="585.2" y="129" width="67.5" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="147" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="299.6" y="147" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="147" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="147" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="147" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="147" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="534.8" y="147" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="147" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="147" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="274.4" y="165" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="316.4" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="165" width="42.3" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="434.0" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="534.8" y="165" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="165" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="165" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="282.8" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="316.4" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="442.4" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="534.8" y="183" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="183" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="183" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="201" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="316.4" y="201" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="201" width="59.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="201" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="450.8" y="201" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="201" width="50.7" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="201" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="201" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<text x="114.8" y="269" textLength="672.0" fill="rgb(0,255,136)">╭──────────────────────────────────────────────────────────────────────────────╮</text>
+<text x="114.8" y="287" textLength="25.2" fill="rgb(0,255,136)" opacity="0.62">│ ❯</text>
+<text x="148.4" y="287" textLength="386.4" fill="#c9d1d9" opacity="0.62">Ask Mendit to build, fix, or explain something</text>
+<text x="778.4" y="287" textLength="8.4" fill="rgb(0,255,136)" opacity="0.62">│</text>
+<text x="114.8" y="305" textLength="672.0" fill="rgb(0,255,136)">╰──────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="123.2" y="323" textLength="67.2" fill="#c9d1d9" font-weight="700">balanced</text>
+<text x="198.8" y="323" textLength="8.4" fill="#c9d1d9" font-weight="700" opacity="0.62">·</text>
+<text x="215.6" y="323" textLength="67.2" fill="#c9d1d9" font-weight="700" opacity="0.62">qwen3:8b</text>
+<text x="291.2" y="323" textLength="201.6" fill="#c9d1d9" font-weight="700" opacity="0.62">Ollama, on this computer</text>
+<text x="509.6" y="323" textLength="268.8" fill="#c9d1d9" font-weight="700" opacity="0.62">F2 change model · Shift+Tab mode</text>
+<text x="215.6" y="359" textLength="42.0" fill="rgb(0,255,136)" font-weight="700" opacity="0.62">● Tip</text>
+<text x="274.4" y="359" textLength="411.6" fill="#c9d1d9" opacity="0.62">Press F2 to switch between local and cloud models</text>
+<text x="22.4" y="539" textLength="218.4" fill="#c9d1d9" opacity="0.62">~\projects\shop · git main</text>
+<text x="644" y="539" textLength="235.2" fill="#c9d1d9" opacity="0.62">© 2026 Sabarinathan · v1.0.0</text>
+<text x="383.6" y="233" textLength="126" fill="#c9d1d9" opacity="0.62">by Sabarinathan</text>
+</g>
+</svg>

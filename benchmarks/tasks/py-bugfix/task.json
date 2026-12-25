@@ -1,0 +1,5 @@
+{
+  "prompt": "The tests in test_calc.py fail. Fix calc.py so the tests pass. Do not modify the tests.",
+  "grade": "python -m unittest -q",
+  "unchanged": ["test_calc.py"]
+}

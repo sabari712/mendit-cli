@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} · Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit, policy, provider-protocol and MCP tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Real-terminal (PTY) and sandbox end-to-end tests
+        run: npm run test:e2e
+
+      - name: Install with the installer, like a user would (macOS, Linux)
+        if: runner.os != 'Windows'
+        run: bash install.sh
+
+      - name: Install with the installer, like a user would (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: .\install.ps1
+
+      - name: Run the installed command
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/demo" && cd "$RUNNER_TEMP/demo"
+          echo 'x = 1' > app.py
+          export MENDIT_HOME="$RUNNER_TEMP/mendit-home"
+          mendit --version
+          mendit doctor --provider mock
+          mendit -p --provider mock "hello from CI"
+          mendit --json --provider mock "status check" > result.json
+          node -e "const r=require('./result.json'); if (r.status !== 'completed') process.exit(1); console.log('headless OK:', r.session_id)"

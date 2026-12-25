@@ -1,0 +1,5 @@
+{
+  "prompt": "Add an exported slugify(s) function to strings.mjs: lowercase, trim, replace runs of non-alphanumeric characters with a single dash, and strip leading/trailing dashes. strings.test.mjs already has tests for it.",
+  "grade": "node --test strings.test.mjs",
+  "unchanged": ["strings.test.mjs"]
+}

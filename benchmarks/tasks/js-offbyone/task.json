@@ -1,0 +1,5 @@
+{
+  "prompt": "Users report that the first page of results is missing. Find and fix the bug.",
+  "grade": "node --test paginate.test.mjs",
+  "unchanged": ["paginate.test.mjs"]
+}

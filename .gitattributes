@@ -1,0 +1,4 @@
+# One line-ending style in the repository and in every checkout.
+* text=auto eol=lf
+*.svg text eol=lf
+*.png binary

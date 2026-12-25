@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 902 558" role="img" aria-label="Mendit's model menu: models on this computer, models of two providers, and adding an API key">
+<rect width="902" height="558" rx="10" fill="#0d1117" stroke="#30363d"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace" font-size="14" xml:space="preserve">
+<rect x="249.2" y="39" width="25.5" height="18.3" fill="#c9d1d9"/>
+<rect x="308.0" y="39" width="25.5" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="39" width="59.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="39" width="25.5" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="39" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="39" width="50.7" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="39" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="585.2" y="39" width="67.5" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="57" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="299.6" y="57" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="57" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="57" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="57" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="57" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="534.8" y="57" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="57" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="57" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="274.4" y="75" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="316.4" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="75" width="42.3" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="434.0" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="534.8" y="75" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="75" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="75" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="282.8" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="316.4" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="442.4" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="467.6" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="534.8" y="93" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="93" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="93" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="249.2" y="111" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="316.4" y="111" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="341.6" y="111" width="59.1" height="18.3" fill="#c9d1d9"/>
+<rect x="408.8" y="111" width="17.1" height="18.3" fill="#c9d1d9"/>
+<rect x="450.8" y="111" width="33.9" height="18.3" fill="#c9d1d9"/>
+<rect x="492.8" y="111" width="50.7" height="18.3" fill="#c9d1d9"/>
+<rect x="560.0" y="111" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<rect x="610.4" y="111" width="17.1" height="18.3" fill="rgb(0,255,136)"/>
+<text x="114.8" y="179" textLength="16.8" fill="#e3b341">╭─</text>
+<text x="140.0" y="179" textLength="117.6" fill="#c9d1d9">Choose a model</text>
+<text x="266.0" y="179" textLength="520.8" fill="#e3b341">─────────────────────────────────────────────────────────────╮</text>
+<text x="114.8" y="197" textLength="25.2" fill="#e3b341">│ ❯</text>
+<text x="148.4" y="197" textLength="117.6" fill="#c9d1d9" opacity="0.62">Type to search</text>
+<text x="778.4" y="197" textLength="8.4" fill="#e3b341" opacity="0.62">│</text>
+<text x="114.8" y="215" textLength="672.0" fill="#e3b341">╰──────────────────────────────────────────────────────────────────────────────╯</text>
+<text x="123.2" y="233" textLength="134.4" fill="#c9d1d9" opacity="0.62">On this computer</text>
+<text x="123.2" y="251" textLength="8.4" fill="rgb(0,255,136)" opacity="0.62">❯</text>
+<text x="140.0" y="251" textLength="67.2" fill="#c9d1d9" font-weight="700">qwen3:8b</text>
+<text x="350.0" y="251" textLength="352.8" fill="#c9d1d9" font-weight="700" opacity="0.62">▸ in use · Ollama · 5.2 GB · fits your GPU</text>
+<text x="140.0" y="269" textLength="67.2" fill="#c9d1d9" font-weight="700" opacity="0.62">qwen3:4b</text>
+<text x="350.0" y="269" textLength="260.4" fill="#c9d1d9" font-weight="700" opacity="0.62">Ollama · 2.5 GB · fits your GPU</text>
+<text x="140.0" y="287" textLength="142.8" fill="#c9d1d9" font-weight="700" opacity="0.62">qwen2.5-coder:14b</text>
+<text x="350.0" y="287" textLength="369.6" fill="#c9d1d9" font-weight="700" opacity="0.62">Ollama · 9.0 GB · too big for your GPU, slow</text>
+<text x="123.2" y="305" textLength="109.2" fill="#c9d1d9" font-weight="700" opacity="0.62">Google Gemini</text>
+<text x="140.0" y="323" textLength="117.6" fill="#c9d1d9" font-weight="700" opacity="0.62">gemini-3.5-pro</text>
+<text x="140.0" y="341" textLength="134.4" fill="#c9d1d9" font-weight="700" opacity="0.62">gemini-3.5-flash</text>
+<text x="123.2" y="359" textLength="33.6" fill="#c9d1d9" font-weight="700" opacity="0.62">Groq</text>
+<text x="140.0" y="377" textLength="117.6" fill="#c9d1d9" font-weight="700" opacity="0.62">qwen/qwen3-32b</text>
+<text x="350.0" y="377" textLength="100.8" fill="#c9d1d9" font-weight="700" opacity="0.62">131k context</text>
+<text x="140.0" y="395" textLength="159.6" fill="#c9d1d9" font-weight="700" opacity="0.62">openai/gpt-oss-120b</text>
+<text x="350.0" y="395" textLength="100.8" fill="#c9d1d9" font-weight="700" opacity="0.62">131k context</text>
+<text x="140.0" y="413" textLength="193.2" fill="#c9d1d9" font-weight="700" opacity="0.62">llama-3.3-70b-versatile</text>
+<text x="350.0" y="413" textLength="100.8" fill="#c9d1d9" font-weight="700" opacity="0.62">131k context</text>
+<text x="140.0" y="431" textLength="361.2" fill="rgb(0,255,136)" font-weight="700" opacity="0.62">+ Add an API key, or connect something else</text>
+<text x="22.4" y="539" textLength="218.4" fill="#c9d1d9" opacity="0.62">~\projects\shop · git main</text>
+<text x="501.2" y="539" textLength="378.0" fill="#c9d1d9" opacity="0.62">↑↓ and Enter · type to search · Esc goes back</text>
+</g>
+</svg>
