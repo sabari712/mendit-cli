@@ -40,6 +40,10 @@ export class ScreenEmulator {
   get fullScreen(): boolean {
     return this.main !== undefined;
   }
+  /** In the middle of an update, which a terminal shows only when it is complete. */
+  get updating(): boolean {
+    return this.modes.has("2026");
+  }
   get cursor(): { x: number; y: number } {
     return { x: this.x, y: this.y };
   }

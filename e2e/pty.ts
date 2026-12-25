@@ -81,8 +81,8 @@ export class Term {
   async see(pattern: RegExp | string, timeoutMs = 20_000): Promise<string> {
     const deadline = Date.now() + timeoutMs;
     for (;;) {
-      const { text } = this.screen;
-      if (typeof pattern === "string" ? text.includes(pattern) : pattern.test(text)) return text;
+      const { text, updating } = this.screen;
+      if (!updating && (typeof pattern === "string" ? text.includes(pattern) : pattern.test(text))) return text;
       if (this.exitCode !== null || Date.now() > deadline) throw new Error(`${this.exitCode !== null ? `Process exited (${this.exitCode})` : "Timed out"} before the screen showed ${pattern}.\n--- screen ---\n${text}`);
       await new Promise((r) => setTimeout(r, 40));
     }
